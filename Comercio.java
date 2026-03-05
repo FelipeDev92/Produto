@@ -104,9 +104,24 @@ public class Comercio {
      * A busca não é sensível ao caso. Em caso de não encontrar o produto, imprime
      * mensagem padrão
      */
-    static void localizarProdutos() {
-        // TO DO
+    static void localizarProdutos(){
+    cabecalho();
+    String desc;
+    String mensagem = "Produto não localizado";
+    System.out.print("Descrição do produto a localizar: ");
+
+    desc = teclado.nextLine();
+    Produto produtoALocalizar = new ProdutoNaoPerecivel(desc, 1);
+    Produto localizado = null;
+    for (int i = 0; i < produtosCadastrados.length && localizado==null ; i++) {
+        if(produtosCadastrados[i]!=null && produtosCadastrados[i].equals(produtoALocalizar))
+            localizado = produtosCadastrados[i];
     }
+    if(localizado!=null)
+        mensagem = "Localizado: "+localizado.toString();
+
+    System.out.println(mensagem);
+}
 
     /**
      * Rotina de cadastro de um novo produto: pergunta ao usuário o tipo do produto,
@@ -119,7 +134,37 @@ public class Comercio {
      * Factory Method para criação dos objetos.
      */
     static void cadastrarProduto() {
-        // TO DO
+        DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        int tipo;
+        double precoCusto;
+        double margemLucro;
+        String desc;
+        LocalDate dataValidade;
+
+        cabecalho();
+        System.out.println("Cadastro de novo produto:");
+        System.out.println("1 - Não perecível (padrão)");
+        System.out.println("2 - Perecível");
+        System.out.print("Digite o tipo desejado: ");
+        tipo = Integer.parseInt(teclado.nextLine());
+        if (tipo != 2)
+            tipo = 1;
+        System.out.print("\nDescrição do produto: ");
+        desc = teclado.nextLine();
+        System.out.print("Preço de custo: R$ ");
+        precoCusto = Double.parseDouble(teclado.nextLine());
+        System.out.print("Margem de lucro: ");
+        margemLucro = Double.parseDouble(teclado.nextLine());
+        if (tipo == 2) {
+            System.out.print("Data de validade (dd/mm/aaaa): ");
+            dataValidade = LocalDate.parse(teclado.nextLine(), formatoData);
+            produtosCadastrados[quantosProdutos] = new ProdutoPerecivel(desc, precoCusto, margemLucro, dataValidade);
+        } else
+            produtosCadastrados[quantosProdutos] = new ProdutoNaoPerecivel(desc, precoCusto, margemLucro);
+
+        quantosProdutos++;
+
+        System.out.println(desc + " cadastrado com sucesso. Total de " + quantosProdutos + " produtos cadastrados");
     }
 
     /**
